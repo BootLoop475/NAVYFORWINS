@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaVy3Pro 3.1 — Trình duyệt nhẹ, nhanh &amp; sẵn sàng Google OAuth</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Nền radial gradient xanh dương tối tạo chiều sâu cho hiệu ứng kính mờ */
+    body {
+      background-color: #0b1020;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.28), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.2), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.14), transparent 45%);
+      background-attachment: fixed;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-500/40 selection:text-white">
+
+  <!-- Thanh điều hướng sticky -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b1020]/75 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo & Tên thương hiệu -->
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-[#071022] font-extrabold text-sm flex items-center justify-center shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
+          N3
+        </span>
+        <span class="font-bold text-lg tracking-tight text-white">NaVy3Pro 3.1</span>
+      </a>
+
+      <!-- Menu điều hướng (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#gioi-thieu" class="hover:text-white transition-colors">Giới thiệu</a>
+        <a href="#tinh-nang" class="hover:text-white transition-colors">Tính năng</a>
+        <a href="#contacts" class="hover:text-white transition-colors">Contacts</a>
+      </nav>
+
+      <!-- Nút Download -->
+      <a href="https://github.com/BootLoop475/NavyWeb" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/30 hover:-translate-y-0.5 transition-all">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="hidden sm:inline">Download for Windows</span>
+        <span class="sm:hidden">Tải về</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Khu vực Hero -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12 md:pt-24 md:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Cột trái: Nội dung chính -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/10 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Bản 3.1 • Đã đóng gói Inno Setup
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+            Trình duyệt <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">NaVy3Pro</span> gọn nhẹ, tối ưu cho Windows.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl">
+            Phiên bản 3.1 tập trung tối ưu hiệu năng, đóng gói gọn gàng qua bộ cài
+            <strong class="text-white font-semibold">NaVy3Pro_3.1_Setup.exe</strong> (Inno Setup)
+            và tích hợp sẵn cấu hình <strong class="text-white font-semibold">Google OAuth</strong>
+            để đăng nhập ngay sau khi cài đặt.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://github.com/BootLoop475/NavyWeb" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-semibold shadow-xl shadow-blue-600/30 hover:-translate-y-0.5 transition-all">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+              </svg>
+              Download for Windows (.exe)
+            </a>
+            <a href="#contacts"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl glass hover:bg-white/10 text-slate-100 font-semibold transition-all">
+              Liên hệ hỗ trợ
+            </a>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-400">
+            Mẹo: Khi đưa trang web lên hosting riêng, bạn chỉ cần đổi thuộc tính <code class="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300">href</code> của nút tải thành đường dẫn trực tiếp tới file <code class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">NaVy3Pro_3.1_Setup.exe</code>.
+          </p>
+        </div>
+
+        <!-- Cột phải: Thẻ Trạng thái bản 3.1 -->
+        <aside class="lg:col-span-5">
+          <div class="glass rounded-3xl p-6 sm:p-7 shadow-2xl shadow-black/30">
+            <div class="flex items-center justify-between mb-5">
+              <h2 class="font-bold text-lg text-white">Trạng thái bản 3.1</h2>
+              <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-400/25 text-blue-300 text-xs font-semibold">v3.1</span>
+            </div>
+
+            <ul class="space-y-3 text-sm">
+              <li class="glass-strong rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="text-slate-300">Google OAuth</span>
+                <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Đã bật &amp; kiểm thử
+                </span>
+              </li>
+              <li class="glass-strong rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="text-slate-300">Microsoft OAuth</span>
+                <span class="text-slate-400 font-medium">Tạm để trống</span>
+              </li>
+              <li class="glass-strong rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+                <span class="text-slate-300">Bộ cài</span>
+                <span class="text-cyan-300 font-mono text-xs sm:text-sm font-semibold truncate">NaVy3Pro_3.1_Setup.exe</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Phần Giới thiệu & mô tả -->
+    <section id="gioi-thieu" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Giới thiệu &amp; mô tả</h2>
+        <p class="text-slate-300 max-w-3xl">
+          NaVy3Pro 3.1 được thiết kế để mang lại trải nghiệm duyệt web gọn nhẹ, dễ cài đặt và thân thiện với người dùng Windows.
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 space-y-4 text-slate-300 leading-relaxed">
+        <p>
+          Ở phiên bản 3.1, cấu hình <code class="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300">oauth_clients.json</code>
+          đã được đóng gói kèm ngay trong bộ cài Inno Setup, giúp nút <strong class="text-white">Đăng nhập bằng Google</strong>
+          hoạt động ngay sau khi cài đặt mà không cần thao tác sao chép file thủ công.
+        </p>
+        <p>
+          Ứng dụng hỗ trợ quản lý hồ sơ người dùng, giao diện cài đặt tiếng Việt rõ ràng và xác thực Google qua trình duyệt hệ thống.
+          Khi chia sẻ công khai ra bên ngoài, bạn có thể tách riêng một bản build sạch không nhúng secret để đảm bảo an toàn tài khoản.
+        </p>
+      </div>
+    </section>
+
+    <!-- Phần Điểm nổi bật -->
+    <section id="tinh-nang" class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Điểm nổi bật</h2>
+        <p class="text-slate-300">Ba cải tiến cốt lõi đã hoàn thiện trên bản dựng hiện tại.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Thẻ 1 -->
+        <div class="glass rounded-3xl p-6 hover:bg-white/[0.08] transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Cài đặt nhanh</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Biên dịch bằng Inno Setup thành một file <code class="text-cyan-300">.exe</code> duy nhất, tự động đồng bộ cấu hình vào thư mục ứng dụng khi cài đè.
+          </p>
+        </div>
+
+        <!-- Thẻ 2 -->
+        <div class="glass rounded-3xl p-6 hover:bg-white/[0.08] transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Đăng nhập Google</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Đã xác minh nút đăng nhập sáng rõ và mở luồng xác thực Google thành công trong mục <strong class="text-white">Bạn và tài khoản</strong>.
+          </p>
+        </div>
+
+        <!-- Thẻ 3 -->
+        <div class="glass rounded-3xl p-6 hover:bg-white/[0.08] transition-colors">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Dễ tùy biến</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Kiểm soát rõ ràng từng nhà cung cấp OAuth trong cấu hình JSON, chủ động bật hoặc tắt dịch vụ chưa cần dùng.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần Contacts -->
+    <section id="contacts" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 pb-20">
+      <div class="mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Contacts</h2>
+        <p class="text-slate-300">Cần góp ý, báo lỗi cài đặt hoặc hỗ trợ kỹ thuật — gửi email trực tiếp cho chúng mình.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form gửi mailto -->
+        <form id="contactForm" class="lg:col-span-7 glass rounded-3xl p-6 sm:p-7 space-y-4">
+          <div>
+            <label for="senderName" class="block text-sm font-medium text-slate-300 mb-1.5">Tên của bạn</label>
+            <input id="senderName" type="text" required placeholder="Nhập tên của bạn..."
+                   class="w-full px-4 py-3 rounded-xl bg-[#070b18]/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-400 transition" />
+          </div>
+          <div>
+            <label for="senderMsg" class="block text-sm font-medium text-slate-300 mb-1.5">Nội dung</label>
+            <textarea id="senderMsg" rows="4" required placeholder="Mô tả lỗi, góp ý hoặc yêu cầu..."
+                      class="w-full px-4 py-3 rounded-xl bg-[#070b18]/80 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/60 focus:border-blue-400 transition resize-y"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-semibold shadow-lg shadow-blue-600/25 hover:-translate-y-0.5 transition-all">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              Gửi qua Email
+            </button>
+            <span id="formNotice" class="text-xs text-emerald-300 hidden">Đang mở ứng dụng email của bạn...</span>
+          </div>
+        </form>
+
+        <!-- Thông tin email trực tiếp -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-7 space-y-4">
+          <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-white">Email liên hệ trực tiếp</h3>
+            <p class="text-sm text-slate-300 mt-1">
+              Phản hồi về bản dựng NaVy3Pro 3.1 và hỗ trợ cài đặt:
+            </p>
+          </div>
+          <a href="mailto:buitanphat475@gmail.com"
+             class="block text-cyan-300 hover:text-cyan-200 font-semibold text-base break-all transition-colors">
+            buitanphat475@gmail.com
+          </a>
+          <button type="button" id="copyEmailBtn"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-strong hover:bg-white/15 text-xs font-medium text-slate-200 transition-colors">
+            Sao chép email
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#0b1020]/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 text-[#071022] font-extrabold text-[10px] flex items-center justify-center">N3</span>
+        <span class="font-semibold text-slate-200">NaVy3Pro 3.1</span>
+      </div>
+      <div>
+        Contact: <a href="mailto:buitanphat475@gmail.com" class="text-slate-200 hover:text-cyan-300 transition-colors">buitanphat475@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Xử lý gửi form mailto và sao chép email -->
+  <script>
+    const EMAIL_ADDRESS = 'buitanphat475@gmail.com';
+
+    // Xử lý mở ứng dụng email mặc định qua mailto
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const message = document.getElementById('senderMsg').value.trim();
+      const subject = encodeURIComponent(`NaVy3Pro 3.1 - Liên hệ từ ${name}`);
+      const body = encodeURIComponent(message);
+
+      const notice = document.getElementById('formNotice');
+      notice.classList.remove('hidden');
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+
+      setTimeout(() => {
+        notice.classList.add('hidden');
+      }, 4000);
+    });
+
+    // Sao chép email an toàn trong môi trường iframe/preview
+    document.getElementById('copyEmailBtn').addEventListener('click', function () {
+      const btn = this;
+      const tempInput = document.createElement('input');
+      tempInput.value = EMAIL_ADDRESS;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        btn.textContent = 'Đã sao chép!';
+        btn.classList.add('text-emerald-300');
+      } catch (err) {
+        btn.textContent = 'Không thể sao chép';
+      }
+      document.body.removeChild(tempInput);
+
+      setTimeout(() => {
+        btn.textContent = 'Sao chép email';
+        btn.classList.remove('text-emerald-300');
+      }, 2200);
+    });
+  </script>
+</body>
+</html>
